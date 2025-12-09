@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Match Master | Ultimate Game Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .game-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .game-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .back-btn {
+            background: linear-gradient(to right, #00dbde, #0093E9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 219, 222, 0.4);
+        }
+        
+        .game-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .game-board {
+            flex: 2;
+            min-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .game-controls {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        /* Category Selection */
+        .category-section {
+            margin-bottom: 20px;
+        }
+        
+        .category-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ff8a00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .category-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 138, 0, 0.1);
+        }
+        
+        .category-card.selected {
+            border-color: #ff8a00;
+            background: rgba(255, 138, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+        }
+        
+        .category-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #ff8a00;
+        }
+        
+        .category-name {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        /* Difficulty Selection */
+        .difficulty-section {
+            margin-bottom: 20px;
+        }
+        
+        .difficulty-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .difficulty-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .difficulty-btn.selected {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+        }
+        
+        /* Game Stats */
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff8a00;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Game Board */
+        .game-modes {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .mode-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-btn.memory {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white;
+        }
+        
+        .mode-btn.drag {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+        }
+        
+        .mode-btn.click {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .mode-btn:hover, .mode-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Memory Game Style */
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            cursor: default;
+        }
+        
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 10px;
+        }
+        
+        .memory-card-front {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            transform: rotateY(180deg);
+            color: white;
+        }
+        
+        .memory-card-back {
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff8a00;
+        }
+        
+        .card-letter {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff8a00;
+            margin-bottom: 5px;
+        }
+        
+        .card-content {
+            font-size: 0.9rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Drag and Drop Style */
+        .drag-drop-board {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .drag-letters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            min-height: 100px;
+        }
+        
+        .drag-letter {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        
+        .drag-letter.dragging {
+            opacity: 0.5;
+            transform: scale(0.9);
+        }
+        
+        .drag-targets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            min-height: 200px;
+        }
+        
+        .drag-target {
+            width: 140px;
+            min-height: 140px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .drag-target.matched {
+            border-color: #38ef7d;
+            background: rgba(56, 239, 125, 0.1);
+        }
+        
+        .target-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff8a00;
+        }
+        
+        .target-text {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .target-letter {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff8a00;
+            margin-top: 10px;
+        }
+        
+        /* Click Match Style */
+        .click-match-board {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .click-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .click-column h3 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ff8a00;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .click-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .click-item:hover {
+            background: rgba(255, 138, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .click-item.matched {
+            background: rgba(56, 239, 125, 0.2);
+            cursor: default;
+        }
+        
+        .click-item.selected {
+            background: rgba(255, 138, 0, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+        }
+        
+        .item-letter {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .item-category {
+            font-size: 0.8rem;
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn.start {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white;
+        }
+        
+        .control-btn.reset {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+        }
+        
+        .control-btn.sound {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border-left: 5px solid #ff8a00;
+        }
+        
+        .instructions h3 {
+            color: #ff8a00;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions-list {
+            padding-left: 20px;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        
+        /* Game Message */
+        .game-message {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .message-success {
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+        }
+        
+        .message-error {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+        
+        .message-info {
+            background: rgba(0, 180, 219, 0.2);
+            color: #00b4db;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 138, 0, 0.3);
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            color: #ff8a00;
+            margin-bottom: 20px;
+        }
+        
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .modal-stat {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .modal-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff8a00;
+            margin-bottom: 5px;
+        }
+        
+        .modal-stat-label {
+            color: #aaa;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn.play-again {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white;
+        }
+        
+        .modal-btn.back-to-hub {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .game-container {
+                flex-direction: column;
+            }
+            
+            .game-board, .game-controls {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .memory-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .click-match-board {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .memory-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-modes {
+                flex-direction: column;
+            }
+            
+            .mode-btn {
+                justify-content: center;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="game-title">
+                <div class="game-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                    <h1>Alphabet Match Master</h1>
+                    <p style="color: #aaa; margin-top: 5px;">Match letters with pictures and learn pronunciation!</p>
+                </div>
+            </div>
+            <button class="back-btn" id="backToHub">
+                <i class="fas fa-arrow-left"></i> Back to Game Hub
+            </button>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-board">
+                <div class="game-message message-info" id="gameMessage">
+                    Welcome to Alphabet Match Master! Select a category and difficulty to start.
+                </div>
+                
+                <!-- Game Modes -->
+                <div class="game-modes">
+                    <button class="mode-btn memory active" id="memoryMode">
+                        <i class="fas fa-layer-group"></i> Memory Game
+                    </button>
+                    <button class="mode-btn drag" id="dragMode">
+                        <i class="fas fa-hand-point-up"></i> Drag & Drop
+                    </button>
+                    <button class="mode-btn click" id="clickMode">
+                        <i class="fas fa-mouse-pointer"></i> Click Match
+                    </button>
+                </div>
+                
+                <!-- Memory Game Board -->
+                <div class="memory-board" id="memoryBoard">
+                    <!-- Memory cards will be generated here -->
+                </div>
+                
+                <!-- Drag & Drop Board -->
+                <div class="drag-drop-board" id="dragDropBoard" style="display: none;">
+                    <div class="drag-letters" id="dragLetters">
+                        <!-- Draggable letters will be here -->
+                    </div>
+                    <div class="drag-targets" id="dragTargets">
+                        <!-- Drop targets will be here -->
+                    </div>
+                </div>
+                
+                <!-- Click Match Board -->
+                <div class="click-match-board" id="clickMatchBoard" style="display: none;">
+                    <div class="click-column">
+                        <h3>Letters</h3>
+                        <div id="clickLetters">
+                            <!-- Clickable letters will be here -->
+                        </div>
+                    </div>
+                    <div class="click-column">
+                        <h3>Items</h3>
+                        <div id="clickItems">
+                            <!-- Clickable items will be here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn start" id="startGame">
+                        <i class="fas fa-play-circle"></i> Start Game
+                    </button>
+                    <button class="control-btn reset" id="resetGame">
+                        <i class="fas fa-redo"></i> Reset Game
+                    </button>
+                    <button class="control-btn sound" id="soundToggle">
+                        <i class="fas fa-volume-up"></i> Sound: ON
+                    </button>
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <!-- Category Selection -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <i class="fas fa-folder-open"></i> Select Category
+                    </h3>
+                    <div class="categories-grid" id="categoryGrid">
+                        <!-- Categories will be generated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Difficulty Selection -->
+                <div class="difficulty-section">
+                    <h3 class="category-title">
+                        <i class="fas fa-chart-line"></i> Difficulty Level
+                    </h3>
+                    <div class="difficulty-options">
+                        <button class="difficulty-btn selected" data-difficulty="easy">Easy (5 pairs)</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium (10 pairs)</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard (15 pairs)</button>
+                    </div>
+                </div>
+                
+                <!-- Game Stats -->
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="matchesCount">0</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="movesCount">0</div>
+                        <div class="stat-label">Moves</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="timeCount">0</div>
+                        <div class="stat-label">Time (s)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="scoreCount">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                    <ul class="instructions-list">
+                        <li>Select a category and difficulty level</li>
+                        <li>Choose a game mode (Memory, Drag & Drop, or Click Match)</li>
+                        <li>Match each letter with its corresponding item</li>
+                        <li>Click on items to hear pronunciation</li>
+                        <li>Complete all matches to win!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Complete Modal -->
+    <div class="modal" id="gameCompleteModal">
+        <div class="modal-content">
+            <h2 class="modal-title">🎉 Game Complete! 🎉</h2>
+            <p style="color: #ccc; margin-bottom: 20px;">Congratulations! You matched all items correctly.</p>
+            
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="finalScore">0</div>
+                    <div class="modal-stat-label">Final Score</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="finalTime">0</div>
+                    <div class="modal-stat-label">Time</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="finalMatches">0</div>
+                    <div class="modal-stat-label">Matches</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="finalMoves">0</div>
+                    <div class="modal-stat-label">Moves</div>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn play-again" id="playAgainBtn">
+                    <i class="fas fa-redo"></i> Play Again
+                </button>
+                <button class="modal-btn back-to-hub" id="backToHubModal">
+                    <i class="fas fa-home"></i> Back to Hub
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game state
+            let gameState = {
+                selectedCategory: null,
+                selectedDifficulty: 'easy',
+                gameMode: 'memory',
+                gameActive: false,
+                matches: 0,
+                moves: 0,
+                score: 0,
+                time: 0,
+                timerId: null,
+                soundEnabled: true,
+                flippedCards: [],
+                matchedPairs: new Set(),
+                selectedLetter: null,
+                selectedItem: null,
+                dragLetter: null,
+                gameData: null
+            };
+            
+            // DOM elements
+            const categoryGrid = document.getElementById('categoryGrid');
+            const difficultyButtons = document.querySelectorAll('.difficulty-btn');
+            const modeButtons = document.querySelectorAll('.mode-btn');
+            const memoryBoard = document.getElementById('memoryBoard');
+            const dragDropBoard = document.getElementById('dragDropBoard');
+            const clickMatchBoard = document.getElementById('clickMatchBoard');
+            const dragLetters = document.getElementById('dragLetters');
+            const dragTargets = document.getElementById('dragTargets');
+            const clickLetters = document.getElementById('clickLetters');
+            const clickItems = document.getElementById('clickItems');
+            const startButton = document.getElementById('startGame');
+            const resetButton = document.getElementById('resetGame');
+            const soundToggle = document.getElementById('soundToggle');
+            const backToHubButton = document.getElementById('backToHub');
+            const gameMessage = document.getElementById('gameMessage');
+            const gameCompleteModal = document.getElementById('gameCompleteModal');
+            const playAgainBtn = document.getElementById('playAgainBtn');
+            const backToHubModal = document.getElementById('backToHubModal');
+            
+            // Game data - all categories with icons
+            const categories = [
+                {
+                    id: 'accounting',
+                    name: 'Accounting',
+                    icon: 'fas fa-calculator',
+                    color: '#2196f3',
+                    data: {
+                        A: {name: 'Asset', icon: 'fas fa-chart-line'},
+                        B: {name: 'Balance Sheet', icon: 'fas fa-balance-scale'},
+                        C: {name: 'Creditor', icon: 'fas fa-user-tie'},
+                        D: {name: 'Debtor', icon: 'fas fa-user'},
+                        E: {name: 'Equity', icon: 'fas fa-hand-holding-usd'},
+                        F: {name: 'Finance', icon: 'fas fa-money-bill-wave'},
+                        G: {name: 'General Ledger', icon: 'fas fa-book'},
+                        H: {name: 'Holding Costs', icon: 'fas fa-warehouse'},
+                        I: {name: 'Inventory', icon: 'fas fa-boxes'},
+                        J: {name: 'Journal', icon: 'fas fa-book-open'},
+                        K: {name: 'KPI', icon: 'fas fa-chart-bar'},
+                        L: {name: 'Liability', icon: 'fas fa-file-invoice-dollar'},
+                        M: {name: 'Margin', icon: 'fas fa-percentage'},
+                        N: {name: 'Net Profit', icon: 'fas fa-coins'},
+                        O: {name: 'Operating Budget', icon: 'fas fa-calculator'},
+                        P: {name: 'Payroll', icon: 'fas fa-users'},
+                        Q: {name: 'Quick Ratio', icon: 'fas fa-bolt'},
+                        R: {name: 'Revenue', icon: 'fas fa-money-check-alt'},
+                        S: {name: 'Stock', icon: 'fas fa-chart-pie'},
+                        T: {name: 'Tax', icon: 'fas fa-receipt'},
+                        U: {name: 'Unsecured Loan', icon: 'fas fa-university'},
+                        V: {name: 'Voucher', icon: 'fas fa-ticket-alt'},
+                        W: {name: 'Working Capital', icon: 'fas fa-briefcase'},
+                        X: {name: 'XBRL', icon: 'fas fa-code'},
+                        Y: {name: 'Yield', icon: 'fas fa-seedling'},
+                        Z: {name: 'Zero-Based Budgeting', icon: 'fas fa-chart-line'}
+                    }
+                },
+                {
+                    id: 'physics',
+                    name: 'Physics',
+                    icon: 'fas fa-atom',
+                    color: '#9c27b0',
+                    data: {
+                        A: {name: 'Acceleration', icon: 'fas fa-running'},
+                        B: {name: 'Buoyancy', icon: 'fas fa-water'},
+                        C: {name: 'Capacitance', icon: 'fas fa-bolt'},
+                        D: {name: 'Density', icon: 'fas fa-weight'},
+                        E: {name: 'Energy', icon: 'fas fa-bolt'},
+                        F: {name: 'Force', icon: 'fas fa-fist-raised'},
+                        G: {name: 'Gravity', icon: 'fas fa-globe'},
+                        H: {name: 'Heat', icon: 'fas fa-temperature-high'},
+                        I: {name: 'Inertia', icon: 'fas fa-cube'},
+                        J: {name: 'Joule', icon: 'fas fa-bolt'},
+                        K: {name: 'Kinematics', icon: 'fas fa-sync-alt'},
+                        L: {name: 'Light', icon: 'fas fa-lightbulb'},
+                        M: {name: 'Momentum', icon: 'fas fa-forward'},
+                        N: {name: 'Newton', icon: 'fas fa-apple-alt'},
+                        O: {name: 'Oscillation', icon: 'fas fa-wave-square'},
+                        P: {name: 'Pressure', icon: 'fas fa-tachometer-alt'},
+                        Q: {name: 'Quantum', icon: 'fas fa-atom'},
+                        R: {name: 'Radiation', icon: 'fas fa-radiation'},
+                        S: {name: 'Speed', icon: 'fas fa-tachometer-alt'},
+                        T: {name: 'Torque', icon: 'fas fa-cog'},
+                        U: {name: 'Uncertainty Principle', icon: 'fas fa-question-circle'},
+                        V: {name: 'Velocity', icon: 'fas fa-tachometer-alt'},
+                        W: {name: 'Work', icon: 'fas fa-hard-hat'},
+                        X: {name: 'X-ray', icon: 'fas fa-x-ray'},
+                        Y: {name: 'Young\'s Modulus', icon: 'fas fa-ruler'},
+                        Z: {name: 'Zeeman Effect', icon: 'fas fa-magnet'}
+                    }
+                },
+                {
+                    id: 'chemistry',
+                    name: 'Chemistry',
+                    icon: 'fas fa-flask',
+                    color: '#f44336',
+                    data: {
+                        A: {name: 'Atom', icon: 'fas fa-atom'},
+                        B: {name: 'Bond', icon: 'fas fa-link'},
+                        C: {name: 'Catalyst', icon: 'fas fa-vial'},
+                        D: {name: 'Density', icon: 'fas fa-weight'},
+                        E: {name: 'Element', icon: 'fas fa-table'},
+                        F: {name: 'Formula', icon: 'fas fa-superscript'},
+                        G: {name: 'Gas', icon: 'fas fa-wind'},
+                        H: {name: 'Hydrogen', icon: 'fas fa-tint'},
+                        I: {name: 'Ion', icon: 'fas fa-bolt'},
+                        J: {name: 'Joule', icon: 'fas fa-bolt'},
+                        K: {name: 'Kinetics', icon: 'fas fa-clock'},
+                        L: {name: 'Lab', icon: 'fas fa-flask'},
+                        M: {name: 'Molecule', icon: 'fas fa-atom'},
+                        N: {name: 'Neutron', icon: 'fas fa-atom'},
+                        O: {name: 'Organic', icon: 'fas fa-leaf'},
+                        P: {name: 'pH', icon: 'fas fa-tint'},
+                        Q: {name: 'Quantitative Analysis', icon: 'fas fa-balance-scale'},
+                        R: {name: 'Reaction', icon: 'fas fa-vial'},
+                        S: {name: 'Solvent', icon: 'fas fa-tint'},
+                        T: {name: 'Titration', icon: 'fas fa-tint'},
+                        U: {name: 'Uranium', icon: 'fas fa-radiation'},
+                        V: {name: 'Valence', icon: 'fas fa-atom'},
+                        W: {name: 'Water', icon: 'fas fa-tint'},
+                        X: {name: 'Xenon', icon: 'fas fa-atom'},
+                        Y: {name: 'Yield', icon: 'fas fa-percentage'},
+                        Z: {name: 'Zinc', icon: 'fas fa-atom'}
+                    }
+                },
+                {
+                    id: 'organs',
+                    name: 'Human Body',
+                    icon: 'fas fa-heartbeat',
+                    color: '#e91e63',
+                    data: {
+                        A: {name: 'Appendix', icon: 'fas fa-stomach'},
+                        B: {name: 'Brain', icon: 'fas fa-brain'},
+                        C: {name: 'Colon', icon: 'fas fa-lungs'},
+                        D: {name: 'Diaphragm', icon: 'fas fa-lungs'},
+                        E: {name: 'Esophagus', icon: 'fas fa-utensils'},
+                        F: {name: 'Femur', icon: 'fas fa-bone'},
+                        G: {name: 'Gallbladder', icon: 'fas fa-stomach'},
+                        H: {name: 'Heart', icon: 'fas fa-heart'},
+                        I: {name: 'Intestine', icon: 'fas fa-stomach'},
+                        J: {name: 'Jaw', icon: 'fas fa-teeth'},
+                        K: {name: 'Kidney', icon: 'fas fa-kidney'},
+                        L: {name: 'Liver', icon: 'fas fa-liver'},
+                        M: {name: 'Muscle', icon: 'fas fa-dumbbell'},
+                        N: {name: 'Nose', icon: 'fas fa-nose'},
+                        O: {name: 'Ovary', icon: 'fas fa-egg'},
+                        P: {name: 'Pancreas', icon: 'fas fa-stomach'},
+                        Q: {name: 'Quadriceps', icon: 'fas fa-running'},
+                        R: {name: 'Retina', icon: 'fas fa-eye'},
+                        S: {name: 'Stomach', icon: 'fas fa-stomach'},
+                        T: {name: 'Thyroid', icon: 'fas fa-stethoscope'},
+                        U: {name: 'Ureter', icon: 'fas fa-toilet'},
+                        V: {name: 'Vein', icon: 'fas fa-heartbeat'},
+                        W: {name: 'Wrist', icon: 'fas fa-hand-paper'},
+                        X: {name: 'Xiphoid Process', icon: 'fas fa-bone'},
+                        Y: {name: 'Yellow Bone Marrow', icon: 'fas fa-bone'},
+                        Z: {name: 'Zygomatic Bone', icon: 'fas fa-skull'}
+                    }
+                },
+                {
+                    id: 'fruits',
+                    name: 'Fruits & Vegetables',
+                    icon: 'fas fa-apple-alt',
+                    color: '#4caf50',
+                    data: {
+                        A: {name: 'Apple', icon: 'fas fa-apple-alt'},
+                        B: {name: 'Banana', icon: 'fas fa-banana'},
+                        C: {name: 'Carrot', icon: 'fas fa-carrot'},
+                        D: {name: 'Dragonfruit', icon: 'fas fa-dragon'},
+                        E: {name: 'Eggplant', icon: 'fas fa-eggplant'},
+                        F: {name: 'Fig', icon: 'fas fa-fig'},
+                        G: {name: 'Grapes', icon: 'fas fa-grapes'},
+                        H: {name: 'Honeydew', icon: 'fas fa-melon'},
+                        I: {name: 'Iceberg Lettuce', icon: 'fas fa-leaf'},
+                        J: {name: 'Jackfruit', icon: 'fas fa-fruit'},
+                        K: {name: 'Kiwi', icon: 'fas fa-kiwi'},
+                        L: {name: 'Lemon', icon: 'fas fa-lemon'},
+                        M: {name: 'Mango', icon: 'fas fa-mango'},
+                        N: {name: 'Nectarine', icon: 'fas fa-peach'},
+                        O: {name: 'Orange', icon: 'fas fa-orange'},
+                        P: {name: 'Papaya', icon: 'fas fa-papaya'},
+                        Q: {name: 'Quince', icon: 'fas fa-quince'},
+                        R: {name: 'Radish', icon: 'fas fa-radish'},
+                        S: {name: 'Spinach', icon: 'fas fa-leaf'},
+                        T: {name: 'Tomato', icon: 'fas fa-tomato'},
+                        U: {name: 'Ugli Fruit', icon: 'fas fa-citrus'},
+                        V: {name: 'Vanilla Bean', icon: 'fas fa-seedling'},
+                        W: {name: 'Watermelon', icon: 'fas fa-watermelon'},
+                        X: {name: 'Xigua', icon: 'fas fa-melon'},
+                        Y: {name: 'Yam', icon: 'fas fa-yam'},
+                        Z: {name: 'Zucchini', icon: 'fas fa-zucchini'}
+                    }
+                },
+                {
+                    id: 'countries',
+                    name: 'Countries',
+                    icon: 'fas fa-globe-americas',
+                    color: '#3f51b5',
+                    data: {
+                        A: {name: 'Australia', icon: 'fas fa-globe-oceania'},
+                        B: {name: 'Brazil', icon: 'fas fa-globe-americas'},
+                        C: {name: 'Canada', icon: 'fas fa-maple-leaf'},
+                        D: {name: 'Denmark', icon: 'fas fa-flag'},
+                        E: {name: 'Egypt', icon: 'fas fa-pyramid'},
+                        F: {name: 'France', icon: 'fas fa-eiffel-tower'},
+                        G: {name: 'Germany', icon: 'fas fa-flag'},
+                        H: {name: 'Hungary', icon: 'fas fa-flag'},
+                        I: {name: 'India', icon: 'fas fa-taj-mahal'},
+                        J: {name: 'Japan', icon: 'fas fa-torii-gate'},
+                        K: {name: 'Kenya', icon: 'fas fa-globe-africa'},
+                        L: {name: 'Lebanon', icon: 'fas fa-flag'},
+                        M: {name: 'Malaysia', icon: 'fas fa-flag'},
+                        N: {name: 'Nepal', icon: 'fas fa-mountain'},
+                        O: {name: 'Oman', icon: 'fas fa-flag'},
+                        P: {name: 'Pakistan', icon: 'fas fa-flag'},
+                        Q: {name: 'Qatar', icon: 'fas fa-flag'},
+                        R: {name: 'Russia', icon: 'fas fa-flag'},
+                        S: {name: 'Spain', icon: 'fas fa-bull'},
+                        T: {name: 'Turkey', icon: 'fas fa-flag'},
+                        U: {name: 'Uganda', icon: 'fas fa-globe-africa'},
+                        V: {name: 'Vietnam', icon: 'fas fa-flag'},
+                        W: {name: 'Wales', icon: 'fas fa-flag'},
+                        X: {name: 'Xinjiang', icon: 'fas fa-map'},
+                        Y: {name: 'Yemen', icon: 'fas fa-flag'},
+                        Z: {name: 'Zambia', icon: 'fas fa-globe-africa'}
+                    }
+                },
+                {
+                    id: 'medical',
+                    name: 'Medical',
+                    icon: 'fas fa-stethoscope',
+                    color: '#00bcd4',
+                    data: {
+                        A: {name: 'Antibiotic', icon: 'fas fa-pills'},
+                        B: {name: 'Blood Pressure', icon: 'fas fa-heartbeat'},
+                        C: {name: 'Cardiologist', icon: 'fas fa-heart'},
+                        D: {name: 'Diagnosis', icon: 'fas fa-file-medical'},
+                        E: {name: 'ENT', icon: 'fas fa-ear'},
+                        F: {name: 'Fever', icon: 'fas fa-thermometer'},
+                        G: {name: 'Genome', icon: 'fas fa-dna'},
+                        H: {name: 'Heart', icon: 'fas fa-heart'},
+                        I: {name: 'Infection', icon: 'fas fa-bacteria'},
+                        J: {name: 'Joint', icon: 'fas fa-bone'},
+                        K: {name: 'Kidney', icon: 'fas fa-kidney'},
+                        L: {name: 'Liver', icon: 'fas fa-liver'},
+                        M: {name: 'MRI', icon: 'fas fa-magnet'},
+                        N: {name: 'Neuron', icon: 'fas fa-brain'},
+                        O: {name: 'Obesity', icon: 'fas fa-weight'},
+                        P: {name: 'Prescription', icon: 'fas fa-file-prescription'},
+                        Q: {name: 'Quarantine', icon: 'fas fa-house-user'},
+                        R: {name: 'Radiology', icon: 'fas fa-x-ray'},
+                        S: {name: 'Surgery', icon: 'fas fa-scalpel'},
+                        T: {name: 'Tumor', icon: 'fas fa-disease'},
+                        U: {name: 'Ultrasound', icon: 'fas fa-wave-square'},
+                        V: {name: 'Vaccine', icon: 'fas fa-syringe'},
+                        W: {name: 'Ward', icon: 'fas fa-procedures'},
+                        X: {name: 'X-ray', icon: 'fas fa-x-ray'},
+                        Y: {name: 'Yellow Fever', icon: 'fas fa-virus'},
+                        Z: {name: 'Zygote', icon: 'fas fa-egg'}
+                    }
+                },
+                {
+                    id: 'engineering',
+                    name: 'Engineering',
+                    icon: 'fas fa-cogs',
+                    color: '#795548',
+                    data: {
+                        A: {name: 'Architecture', icon: 'fas fa-building'},
+                        B: {name: 'Bridge', icon: 'fas fa-bridge'},
+                        C: {name: 'Circuit', icon: 'fas fa-bolt'},
+                        D: {name: 'Design', icon: 'fas fa-drafting-compass'},
+                        E: {name: 'Electricity', icon: 'fas fa-plug'},
+                        F: {name: 'Foundation', icon: 'fas fa-hard-hat'},
+                        G: {name: 'Gear', icon: 'fas fa-cog'},
+                        H: {name: 'Hydraulic', icon: 'fas fa-water'},
+                        I: {name: 'Infrastructure', icon: 'fas fa-road'},
+                        J: {name: 'Jet Engine', icon: 'fas fa-fighter-jet'},
+                        K: {name: 'Kinematics', icon: 'fas fa-sync-alt'},
+                        L: {name: 'Load', icon: 'fas fa-weight'},
+                        M: {name: 'Machine', icon: 'fas fa-industry'},
+                        N: {name: 'Nanotechnology', icon: 'fas fa-atom'},
+                        O: {name: 'Optics', icon: 'fas fa-eye'},
+                        P: {name: 'Pipeline', icon: 'fas fa-oil-can'},
+                        Q: {name: 'Quantum', icon: 'fas fa-atom'},
+                        R: {name: 'Robot', icon: 'fas fa-robot'},
+                        S: {name: 'Structural', icon: 'fas fa-cube'},
+                        T: {name: 'Turbine', icon: 'fas fa-fan'},
+                        U: {name: 'Utility', icon: 'fas fa-tools'},
+                        V: {name: 'Voltage', icon: 'fas fa-bolt'},
+                        W: {name: 'Welding', icon: 'fas fa-fire'},
+                        X: {name: 'X-axis', icon: 'fas fa-ruler'},
+                        Y: {name: 'Yield Strength', icon: 'fas fa-weight'},
+                        Z: {name: 'Zero Emission', icon: 'fas fa-leaf'}
+                    }
+                },
+                {
+                    id: 'chef',
+                    name: 'Chef & Cooking',
+                    icon: 'fas fa-utensils',
+                    color: '#ff9800',
+                    data: {
+                        A: {name: 'Argan Oil', icon: 'fas fa-oil-can'},
+                        B: {name: 'Bake', icon: 'fas fa-bread-slice'},
+                        C: {name: 'Cake', icon: 'fas fa-birthday-cake'},
+                        D: {name: 'Dessert', icon: 'fas fa-ice-cream'},
+                        E: {name: 'Egg', icon: 'fas fa-egg'},
+                        F: {name: 'Fry', icon: 'fas fa-temperature-high'},
+                        G: {name: 'Grill', icon: 'fas fa-fire'},
+                        H: {name: 'Herb', icon: 'fas fa-leaf'},
+                        I: {name: 'Ingredient', icon: 'fas fa-mortar-pestle'},
+                        J: {name: 'Juice', icon: 'fas fa-glass-whiskey'},
+                        K: {name: 'Knife', icon: 'fas fa-utensil-knife'},
+                        L: {name: 'Lemon Tea', icon: 'fas fa-mug-hot'},
+                        M: {name: 'Mandoline', icon: 'fas fa-utensils'},
+                        N: {name: 'Nutrition', icon: 'fas fa-apple-alt'},
+                        O: {name: 'Oven', icon: 'fas fa-temperature-high'},
+                        P: {name: 'Pastry', icon: 'fas fa-pie'},
+                        Q: {name: 'Quiche', icon: 'fas fa-pie'},
+                        R: {name: 'Roast', icon: 'fas fa-drumstick-bite'},
+                        S: {name: 'Sauce', icon: 'fas fa-mortar-pestle'},
+                        T: {name: 'Tacos', icon: 'fas fa-utensils'},
+                        U: {name: 'Udon', icon: 'fas fa-utensils'},
+                        V: {name: 'Vanilla', icon: 'fas fa-seedling'},
+                        W: {name: 'Whipped Cream', icon: 'fas fa-whipped-cream'},
+                        X: {name: 'Xiaolongbao', icon: 'fas fa-dumpling'},
+                        Y: {name: 'Yolk', icon: 'fas fa-egg'},
+                        Z: {name: 'Zest', icon: 'fas fa-lemon'}
+                    }
+                },
+                {
+                    id: 'artist',
+                    name: 'Artist & Painting',
+                    icon: 'fas fa-palette',
+                    color: '#9c27b0',
+                    data: {
+                        A: {name: 'Acrylic', icon: 'fas fa-paint-brush'},
+                        B: {name: 'Brush', icon: 'fas fa-paint-brush'},
+                        C: {name: 'Canvas', icon: 'fas fa-border-all'},
+                        D: {name: 'Drawing', icon: 'fas fa-pencil-alt'},
+                        E: {name: 'Easel', icon: 'fas fa-image'},
+                        F: {name: 'Fresco', icon: 'fas fa-landmark'},
+                        G: {name: 'Graffiti', icon: 'fas fa-spray-can'},
+                        H: {name: 'Hue', icon: 'fas fa-fill-drip'},
+                        I: {name: 'Illustration', icon: 'fas fa-pen-fancy'},
+                        J: {name: 'Jar', icon: 'fas fa-jar'},
+                        K: {name: 'Kinetic Art', icon: 'fas fa-sync-alt'},
+                        L: {name: 'Landscape', icon: 'fas fa-mountain'},
+                        M: {name: 'Medium', icon: 'fas fa-tools'},
+                        N: {name: 'Nature Art', icon: 'fas fa-leaf'},
+                        O: {name: 'Oil Paint', icon: 'fas fa-paint-brush'},
+                        P: {name: 'Palette', icon: 'fas fa-palette'},
+                        Q: {name: 'Quill', icon: 'fas fa-feather-alt'},
+                        R: {name: 'Realist Art', icon: 'fas fa-eye'},
+                        S: {name: 'Sketch', icon: 'fas fa-pencil-alt'},
+                        T: {name: 'Texture', icon: 'fas fa-text-height'},
+                        U: {name: 'Underpainting', icon: 'fas fa-layer-group'},
+                        V: {name: 'Varnish', icon: 'fas fa-fill'},
+                        W: {name: 'Watercolor', icon: 'fas fa-water'},
+                        X: {name: 'Xylography', icon: 'fas fa-tree'},
+                        Y: {name: 'Yellow Ochre', icon: 'fas fa-fill-drip'},
+                        Z: {name: 'Zentangle', icon: 'fas fa-draw-polygon'}
+                    }
+                },
+                {
+                    id: 'space',
+                    name: 'Space & Astronaut',
+                    icon: 'fas fa-rocket',
+                    color: '#673ab7',
+                    data: {
+                        A: {name: 'Asteroid', icon: 'fas fa-meteor'},
+                        B: {name: 'Black Hole', icon: 'fas fa-circle'},
+                        C: {name: 'Comet', icon: 'fas fa-comet'},
+                        D: {name: 'Docking', icon: 'fas fa-space-shuttle'},
+                        E: {name: 'Eclipse', icon: 'fas fa-sun'},
+                        F: {name: 'Falcon', icon: 'fas fa-rocket'},
+                        G: {name: 'Galaxy', icon: 'fas fa-globe'},
+                        H: {name: 'Hubble', icon: 'fas fa-satellite'},
+                        I: {name: 'ISS', icon: 'fas fa-satellite'},
+                        J: {name: 'Jet Propulsion', icon: 'fas fa-rocket'},
+                        K: {name: 'Kármán Line', icon: 'fas fa-chart-line'},
+                        L: {name: 'Launch', icon: 'fas fa-rocket'},
+                        M: {name: 'Mars', icon: 'fas fa-globe'},
+                        N: {name: 'Nebula', icon: 'fas fa-cloud'},
+                        O: {name: 'Orbit', icon: 'fas fa-circle'},
+                        P: {name: 'Planet', icon: 'fas fa-globe'},
+                        Q: {name: 'Quasar', icon: 'fas fa-star'},
+                        R: {name: 'Rocket', icon: 'fas fa-rocket'},
+                        S: {name: 'Satellite', icon: 'fas fa-satellite'},
+                        T: {name: 'Telescope', icon: 'fas fa-telescope'},
+                        U: {name: 'Universe', icon: 'fas fa-infinity'},
+                        V: {name: 'Voyager', icon: 'fas fa-satellite'},
+                        W: {name: 'Wormhole', icon: 'fas fa-door-open'},
+                        X: {name: 'X-ray', icon: 'fas fa-x-ray'},
+                        Y: {name: 'Yuri Gagarin', icon: 'fas fa-user-astronaut'},
+                        Z: {name: 'Zenith', icon: 'fas fa-arrow-up'}
+                    }
+                },
+                {
+                    id: 'agriculture',
+                    name: 'Agriculture',
+                    icon: 'fas fa-tractor',
+                    color: '#8bc34a',
+                    data: {
+                        A: {name: 'Agriculture', icon: 'fas fa-seedling'},
+                        B: {name: 'Barn', icon: 'fas fa-home'},
+                        C: {name: 'Crop', icon: 'fas fa-wheat'},
+                        D: {name: 'Dairy', icon: 'fas fa-cow'},
+                        E: {name: 'Earth', icon: 'fas fa-globe'},
+                        F: {name: 'Fertilizer', icon: 'fas fa-flask'},
+                        G: {name: 'Grain', icon: 'fas fa-wheat'},
+                        H: {name: 'Harvest', icon: 'fas fa-sickle'},
+                        I: {name: 'Irrigation', icon: 'fas fa-tint'},
+                        J: {name: 'Jute', icon: 'fas fa-leaf'},
+                        K: {name: 'Kraal', icon: 'fas fa-fence'},
+                        L: {name: 'Livestock', icon: 'fas fa-paw'},
+                        M: {name: 'Machinery', icon: 'fas fa-tractor'},
+                        N: {name: 'Nutrient', icon: 'fas fa-apple-alt'},
+                        O: {name: 'Orchard', icon: 'fas fa-tree'},
+                        P: {name: 'Plow', icon: 'fas fa-tractor'},
+                        Q: {name: 'Quinoa', icon: 'fas fa-seedling'},
+                        R: {name: 'Ranch', icon: 'fas fa-home'},
+                        S: {name: 'Soil', icon: 'fas fa-mountain'},
+                        T: {name: 'Tractor', icon: 'fas fa-tractor'},
+                        U: {name: 'Urea', icon: 'fas fa-flask'},
+                        V: {name: 'Vineyard', icon: 'fas fa-wine-bottle'},
+                        W: {name: 'Wheat', icon: 'fas fa-wheat'},
+                        X: {name: 'Xerophyte', icon: 'fas fa-cactus'},
+                        Y: {name: 'Yield', icon: 'fas fa-chart-line'},
+                        Z: {name: 'Zucchini', icon: 'fas fa-zucchini'}
+                    }
+                },
+                {
+                    id: 'programming',
+                    name: 'Programming',
+                    icon: 'fas fa-code',
+                    color: '#607d8b',
+                    data: {
+                        A: {name: 'Algorithm', icon: 'fas fa-sitemap'},
+                        B: {name: 'Bug', icon: 'fas fa-bug'},
+                        C: {name: 'Code', icon: 'fas fa-code'},
+                        D: {name: 'Debug', icon: 'fas fa-bug-slash'},
+                        E: {name: 'Encryption', icon: 'fas fa-lock'},
+                        F: {name: 'Function', icon: 'fas fa-cogs'},
+                        G: {name: 'Git', icon: 'fas fa-code-branch'},
+                        H: {name: 'HTML', icon: 'fas fa-code'},
+                        I: {name: 'Interface', icon: 'fas fa-desktop'},
+                        J: {name: 'Java', icon: 'fas fa-coffee'},
+                        K: {name: 'Kernel', icon: 'fas fa-cog'},
+                        L: {name: 'Loop', icon: 'fas fa-sync-alt'},
+                        M: {name: 'Machine Learning', icon: 'fas fa-brain'},
+                        N: {name: 'Node', icon: 'fas fa-project-diagram'},
+                        O: {name: 'Object', icon: 'fas fa-cube'},
+                        P: {name: 'Python', icon: 'fas fa-snake'},
+                        Q: {name: 'Query', icon: 'fas fa-database'},
+                        R: {name: 'Repository', icon: 'fas fa-server'},
+                        S: {name: 'Server', icon: 'fas fa-server'},
+                        T: {name: 'Terminal', icon: 'fas fa-terminal'},
+                        U: {name: 'URL', icon: 'fas fa-link'},
+                        V: {name: 'Variable', icon: 'fas fa-code'},
+                        W: {name: 'Web', icon: 'fas fa-globe'},
+                        X: {name: 'XML', icon: 'fas fa-code'},
+                        Y: {name: 'YAML', icon: 'fas fa-file-code'},
+                        Z: {name: 'Zero-Day', icon: 'fas fa-shield-alt'}
+                    }
+                }
+            ];
+            
+            // Initialize the game
+            function initGame() {
+                // Create category cards
+                createCategoryCards();
+                
+                // Set up event listeners
+                setupEventListeners();
+                
+                // Update UI
+                updateUI();
+                
+                // Show initial message
+                showMessage('Select a category and click Start Game to begin!', 'info');
+            }
+            
+            // Create category cards
+            function createCategoryCards() {
+                categoryGrid.innerHTML = '';
+                
+                categories.forEach(category => {
+                    const card = document.createElement('div');
+                    card.className = 'category-card';
+                    card.dataset.category = category.id;
+                    
+                    card.innerHTML = `
+                        <div class="category-icon">
+                            <i class="${category.icon}"></i>
+                        </div>
+                        <div class="category-name">${category.name}</div>
+                    `;
+                    
+                    card.addEventListener('click', () => selectCategory(category.id));
+                    
+                    categoryGrid.appendChild(card);
+                });
+            }
+            
+            // Select a category
+            function selectCategory(categoryId) {
+                // Update selected category
+                gameState.selectedCategory = categoryId;
+                
+                // Update UI
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.classList.remove('selected');
+                    if (card.dataset.category === categoryId) {
+                        card.classList.add('selected');
+                    }
+                });
+                
+                // Get category data
+                const category = categories.find(c => c.id === categoryId);
+                gameState.gameData = category.data;
+                
+                showMessage(`Selected: ${category.name}. Choose difficulty and click Start Game!`, 'info');
+            }
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // Difficulty buttons
+                difficultyButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        difficultyButtons.forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        gameState.selectedDifficulty = btn.dataset.difficulty;
+                    });
+                });
+                
+                // Game mode buttons
+                modeButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        modeButtons.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        
+                        // Update game mode
+                        if (btn.id === 'memoryMode') gameState.gameMode = 'memory';
+                        else if (btn.id === 'dragMode') gameState.gameMode = 'drag';
+                        else if (btn.id === 'clickMode') gameState.gameMode = 'click';
+                        
+                        // Show appropriate game board
+                        showGameBoard();
+                    });
+                });
+                
+                // Start game button
+                startButton.addEventListener('click', startGame);
+                
+                // Reset game button
+                resetButton.addEventListener('click', resetGame);
+                
+                // Sound toggle
+                soundToggle.addEventListener('click', toggleSound);
+                
+                // Back to hub buttons
+                backToHubButton.addEventListener('click', () => {
+                    window.location.href = 'index.html';
+                });
+                
+                backToHubModal.addEventListener('click', () => {
+                    window.location.href = 'index.html';
+                });
+                
+                // Play again button
+                playAgainBtn.addEventListener('click', () => {
+                    gameCompleteModal.style.display = 'none';
+                    resetGame();
+                });
+            }
+            
+            // Show appropriate game board
+            function showGameBoard() {
+                // Hide all boards
+                memoryBoard.style.display = 'none';
+                dragDropBoard.style.display = 'none';
+                clickMatchBoard.style.display = 'none';
+                
+                // Show selected board
+                if (gameState.gameMode === 'memory') {
+                    memoryBoard.style.display = 'grid';
+                } else if (gameState.gameMode === 'drag') {
+                    dragDropBoard.style.display = 'flex';
+                } else if (gameState.gameMode === 'click') {
+                    clickMatchBoard.style.display = 'grid';
+                }
+            }
+            
+            // Start the game
+            function startGame() {
+                if (!gameState.selectedCategory) {
+                    showMessage('Please select a category first!', 'error');
+                    return;
+                }
+                
+                if (!gameState.gameData) {
+                    showMessage('No game data available!', 'error');
+                    return;
+                }
+                
+                // Reset game state
+                gameState.gameActive = true;
+                gameState.matches = 0;
+                gameState.moves = 0;
+                gameState.score = 0;
+                gameState.time = 0;
+                gameState.flippedCards = [];
+                gameState.matchedPairs = new Set();
+                gameState.selectedLetter = null;
+                gameState.selectedItem = null;
+                gameState.dragLetter = null;
+                
+                // Clear timer if exists
+                if (gameState.timerId) {
+                    clearInterval(gameState.timerId);
+                }
+                
+                // Start timer
+                gameState.timerId = setInterval(() => {
+                    gameState.time++;
+                    updateUI();
+                }, 1000);
+                
+                // Get number of pairs based on difficulty
+                let numPairs;
+                switch (gameState.selectedDifficulty) {
+                    case 'easy': numPairs = 5; break;
+                    case 'medium': numPairs = 10; break;
+                    case 'hard': numPairs = 15; break;
+                    default: numPairs = 5;
+                }
+                
+                // Prepare game data
+                const letters = Object.keys(gameState.gameData);
+                const selectedLetters = letters.slice(0, Math.min(numPairs, letters.length));
+                
+                // Initialize game based on mode
+                if (gameState.gameMode === 'memory') {
+                    initMemoryGame(selectedLetters);
+                } else if (gameState.gameMode === 'drag') {
+                    initDragDropGame(selectedLetters);
+                } else if (gameState.gameMode === 'click') {
+                    initClickMatchGame(selectedLetters);
+                }
+                
+                showMessage('Game started! Match the items correctly.', 'info');
+                updateUI();
+            }
+            
+            // Initialize memory game
+            function initMemoryGame(letters) {
+                memoryBoard.innerHTML = '';
+                
+                // Create pairs: letter card and item card
+                const cards = [];
+                
+                letters.forEach(letter => {
+                    const item = gameState.gameData[letter];
+                    
+                    // Letter card
+                    cards.push({
+                        type: 'letter',
+                        letter: letter,
+                        content: letter,
+                        matchId: letter
+                    });
+                    
+                    // Item card
+                    cards.push({
+                        type: 'item',
+                        letter: letter,
+                        content: item.name,
+                        icon: item.icon,
+                        matchId: letter
+                    });
+                });
+                
+                // Shuffle cards
+                shuffleArray(cards);
+                
+                // Create card elements
+                cards.forEach((card, index) => {
+                    const cardElement = document.createElement('div');
+                    cardElement.className = 'memory-card';
+                    cardElement.dataset.index = index;
+                    cardElement.dataset.matchId = card.matchId;
+                    cardElement.dataset.type = card.type;
+                    
+                    cardElement.innerHTML = `
+                        <div class="memory-card-front">
+                            ${card.type === 'letter' ? 
+                                `<div class="card-letter">${card.content}</div>` : 
+                                `<div class="card-icon"><i class="${card.icon}"></i></div>
+                                 <div class="card-content">${card.content}</div>`
+                            }
+                        </div>
+                        <div class="memory-card-back">
+                            ?
+                        </div>
+                    `;
+                    
+                    cardElement.addEventListener('click', () => flipMemoryCard(cardElement));
+                    memoryBoard.appendChild(cardElement);
+                });
+            }
+            
+            // Flip memory card
+            function flipMemoryCard(cardElement) {
+                if (!gameState.gameActive) return;
+                
+                // Don't flip if already flipped or matched
+                if (cardElement.classList.contains('flipped') || 
+                    cardElement.classList.contains('matched')) {
+                    return;
+                }
+                
+                // Don't flip if already have two cards flipped
+                if (gameState.flippedCards.length >= 2) return;
+                
+                // Flip the card
+                cardElement.classList.add('flipped');
+                gameState.flippedCards.push(cardElement);
+                
+                // Play pronunciation
+                if (gameState.soundEnabled) {
+                    const matchId = cardElement.dataset.matchId;
+                    const item = gameState.gameData[matchId];
+                    if (item) {
+                        speakText(item.name);
+                    }
+                }
+                
+                // Check for match if two cards are flipped
+                if (gameState.flippedCards.length === 2) {
+                    gameState.moves++;
+                    
+                    const card1 = gameState.flippedCards[0];
+                    const card2 = gameState.flippedCards[1];
+                    
+                    // Check if they match
+                    if (card1.dataset.matchId === card2.dataset.matchId) {
+                        // Match found
+                        setTimeout(() => {
+                            card1.classList.add('matched');
+                            card2.classList.add('matched');
+                            gameState.flippedCards = [];
+                            gameState.matches++;
+                            gameState.score += 100;
+                            
+                            // Check if game is complete
+                            checkGameComplete();
+                            updateUI();
+                        }, 500);
+                    } else {
+                        // No match - flip back after delay
+                        setTimeout(() => {
+                            card1.classList.remove('flipped');
+                            card2.classList.remove('flipped');
+                            gameState.flippedCards = [];
+                            updateUI();
+                        }, 1000);
+                    }
+                    
+                    updateUI();
+                }
+            }
+            
+            // Initialize drag and drop game
+            function initDragDropGame(letters) {
+                // Clear containers
+                dragLetters.innerHTML = '';
+                dragTargets.innerHTML = '';
+                
+                // Create draggable letters
+                letters.forEach(letter => {
+                    const letterElement = document.createElement('div');
+                    letterElement.className = 'drag-letter';
+                    letterElement.textContent = letter;
+                    letterElement.draggable = true;
+                    letterElement.dataset.letter = letter;
+                    
+                    // Drag events
+                    letterElement.addEventListener('dragstart', handleDragStart);
+                    letterElement.addEventListener('dragend', handleDragEnd);
+                    
+                    dragLetters.appendChild(letterElement);
+                });
+                
+                // Create drop targets (shuffled)
+                const shuffledLetters = [...letters];
+                shuffleArray(shuffledLetters);
+                
+                shuffledLetters.forEach(letter => {
+                    const item = gameState.gameData[letter];
+                    const targetElement = document.createElement('div');
+                    targetElement.className = 'drag-target';
+                    targetElement.dataset.letter = letter;
+                    
+                    targetElement.innerHTML = `
+                        <div class="target-icon">
+                            <i class="${item.icon}"></i>
+                        </div>
+                        <div class="target-text">${item.name}</div>
+                        <div class="target-letter" id="target-${letter}"></div>
+                    `;
+                    
+                    // Drop events
+                    targetElement.addEventListener('dragover', handleDragOver);
+                    targetElement.addEventListener('drop', handleDrop);
+                    
+                    // Click to hear pronunciation
+                    targetElement.addEventListener('click', () => {
+                        if (gameState.soundEnabled) {
+                            speakText(item.name);
+                        }
+                    });
+                    
+                    dragTargets.appendChild(targetElement);
+                });
+            }
+            
+            // Drag and drop handlers
+            function handleDragStart(e) {
+                gameState.dragLetter = this.dataset.letter;
+                this.classList.add('dragging');
+                e.dataTransfer.setData('text/plain', this.dataset.letter);
+            }
+            
+            function handleDragEnd() {
+                this.classList.remove('dragging');
+                gameState.dragLetter = null;
+            }
+            
+            function handleDragOver(e) {
+                e.preventDefault();
+            }
+            
+            function handleDrop(e) {
+                e.preventDefault();
+                
+                if (!gameState.gameActive) return;
+                
+                const draggedLetter = gameState.dragLetter;
+                const targetLetter = this.dataset.letter;
+                
+                if (!draggedLetter) return;
+                
+                gameState.moves++;
+                
+                // Check if match is correct
+                if (draggedLetter === targetLetter) {
+                    // Correct match
+                    this.classList.add('matched');
+                    const letterDisplay = this.querySelector('.target-letter');
+                    letterDisplay.textContent = draggedLetter;
+                    letterDisplay.style.color = '#38ef7d';
+                    
+                    // Remove draggable letter
+                    const letterElement = document.querySelector(`.drag-letter[data-letter="${draggedLetter}"]`);
+                    if (letterElement) {
+                        letterElement.style.opacity = '0.3';
+                        letterElement.style.cursor = 'default';
+                        letterElement.draggable = false;
+                    }
+                    
+                    gameState.matches++;
+                    gameState.score += 100;
+                    
+                    // Play success sound
+                    if (gameState.soundEnabled) {
+                        const item = gameState.gameData[draggedLetter];
+                        speakText(`Correct! ${item.name}`);
+                    }
+                    
+                    showMessage(`Correct match! ${draggedLetter} = ${gameState.gameData[draggedLetter].name}`, 'success');
+                } else {
+                    // Incorrect match
+                    this.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 500);
+                    
+                    showMessage(`Try again! ${draggedLetter} doesn't match ${gameState.gameData[targetLetter].name}`, 'error');
+                    
+                    if (gameState.soundEnabled) {
+                        speakText('Try again');
+                    }
+                }
+                
+                // Check if game is complete
+                checkGameComplete();
+                updateUI();
+            }
+            
+            // Initialize click match game
+            function initClickMatchGame(letters) {
+                // Clear containers
+                clickLetters.innerHTML = '';
+                clickItems.innerHTML = '';
+                
+                // Create clickable letters
+                letters.forEach(letter => {
+                    const item = gameState.gameData[letter];
+                    const letterElement = document.createElement('div');
+                    letterElement.className = 'click-item';
+                    letterElement.dataset.letter = letter;
+                    
+                    letterElement.innerHTML = `
+                        <div class="item-letter">${letter}</div>
+                        <div class="item-content">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-category">Click to select</div>
+                        </div>
+                    `;
+                    
+                    letterElement.addEventListener('click', () => selectClickItem(letterElement, 'letter'));
+                    clickLetters.appendChild(letterElement);
+                });
+                
+                // Create clickable items (shuffled)
+                const shuffledLetters = [...letters];
+                shuffleArray(shuffledLetters);
+                
+                shuffledLetters.forEach(letter => {
+                    const item = gameState.gameData[letter];
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'click-item';
+                    itemElement.dataset.letter = letter;
+                    
+                    itemElement.innerHTML = `
+                        <div class="item-icon">
+                            <i class="${item.icon}"></i>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-category">Click to select and hear pronunciation</div>
+                        </div>
+                    `;
+                    
+                    itemElement.addEventListener('click', () => {
+                        // First, play pronunciation
+                        if (gameState.soundEnabled) {
+                            speakText(item.name);
+                        }
+                        
+                        // Then handle selection
+                        selectClickItem(itemElement, 'item');
+                    });
+                    
+                    clickItems.appendChild(itemElement);
+                });
+            }
+            
+            // Select item in click match game
+            function selectClickItem(element, type) {
+                if (!gameState.gameActive) return;
+                
+                if (type === 'letter') {
+                    // Deselect previous letter
+                    if (gameState.selectedLetter) {
+                        gameState.selectedLetter.classList.remove('selected');
+                    }
+                    
+                    // Select new letter
+                    element.classList.add('selected');
+                    gameState.selectedLetter = element;
+                    
+                    // Check if we have both selections
+                    if (gameState.selectedItem) {
+                        checkClickMatch();
+                    }
+                } else if (type === 'item') {
+                    // Deselect previous item
+                    if (gameState.selectedItem) {
+                        gameState.selectedItem.classList.remove('selected');
+                    }
+                    
+                    // Select new item
+                    element.classList.add('selected');
+                    gameState.selectedItem = element;
+                    
+                    // Check if we have both selections
+                    if (gameState.selectedLetter) {
+                        checkClickMatch();
+                    }
+                }
+            }
+            
+            // Check match in click game
+            function checkClickMatch() {
+                if (!gameState.selectedLetter || !gameState.selectedItem) return;
+                
+                const letter = gameState.selectedLetter.dataset.letter;
+                const itemLetter = gameState.selectedItem.dataset.letter;
+                
+                gameState.moves++;
+                
+                if (letter === itemLetter) {
+                    // Correct match
+                    gameState.selectedLetter.classList.add('matched');
+                    gameState.selectedItem.classList.add('matched');
+                    gameState.selectedLetter.classList.remove('selected');
+                    gameState.selectedItem.classList.remove('selected');
+                    
+                    gameState.matches++;
+                    gameState.score += 100;
+                    
+                    // Play success sound
+                    if (gameState.soundEnabled) {
+                        const item = gameState.gameData[letter];
+                        speakText(`Correct! ${item.name}`);
+                    }
+                    
+                    showMessage(`Perfect match! ${letter} = ${gameState.gameData[letter].name}`, 'success');
+                    
+                    // Reset selections
+                    gameState.selectedLetter = null;
+                    gameState.selectedItem = null;
+                } else {
+                    // Incorrect match
+                    showMessage(`Not a match! Try again.`, 'error');
+                    
+                    if (gameState.soundEnabled) {
+                        speakText('Try again');
+                    }
+                    
+                    // Deselect after delay
+                    setTimeout(() => {
+                        if (gameState.selectedLetter) {
+                            gameState.selectedLetter.classList.remove('selected');
+                        }
+                        if (gameState.selectedItem) {
+                            gameState.selectedItem.classList.remove('selected');
+                        }
+                        gameState.selectedLetter = null;
+                        gameState.selectedItem = null;
+                    }, 1000);
+                }
+                
+                // Check if game is complete
+                checkGameComplete();
+                updateUI();
+            }
+            
+            // Check if game is complete
+            function checkGameComplete() {
+                // Get number of pairs based on difficulty
+                let numPairs;
+                switch (gameState.selectedDifficulty) {
+                    case 'easy': numPairs = 5; break;
+                    case 'medium': numPairs = 10; break;
+                    case 'hard': numPairs = 15; break;
+                    default: numPairs = 5;
+                }
+                
+                if (gameState.matches >= numPairs) {
+                    // Game complete
+                    gameState.gameActive = false;
+                    
+                    // Clear timer
+                    if (gameState.timerId) {
+                        clearInterval(gameState.timerId);
+                        gameState.timerId = null;
+                    }
+                    
+                    // Add time bonus
+                    const timeBonus = Math.max(0, 500 - gameState.time * 2);
+                    gameState.score += timeBonus;
+                    
+                    // Add moves bonus
+                    const movesBonus = Math.max(0, 200 - gameState.moves * 5);
+                    gameState.score += movesBonus;
+                    
+                    // Show game complete modal
+                    showGameCompleteModal();
+                }
+            }
+            
+            // Show game complete modal
+            function showGameCompleteModal() {
+                document.getElementById('finalScore').textContent = gameState.score;
+                document.getElementById('finalTime').textContent = gameState.time;
+                document.getElementById('finalMatches').textContent = gameState.matches;
+                document.getElementById('finalMoves').textContent = gameState.moves;
+                
+                gameCompleteModal.style.display = 'flex';
+                
+                // Play celebration sound
+                if (gameState.soundEnabled) {
+                    speakText('Congratulations! You completed the game!');
+                }
+            }
+            
+            // Reset the game
+            function resetGame() {
+                // Clear timer
+                if (gameState.timerId) {
+                    clearInterval(gameState.timerId);
+                    gameState.timerId = null;
+                }
+                
+                // Reset game state
+                gameState.gameActive = false;
+                gameState.matches = 0;
+                gameState.moves = 0;
+                gameState.score = 0;
+                gameState.time = 0;
+                gameState.flippedCards = [];
+                gameState.matchedPairs = new Set();
+                gameState.selectedLetter = null;
+                gameState.selectedItem = null;
+                gameState.dragLetter = null;
+                
+                // Clear game boards
+                memoryBoard.innerHTML = '';
+                dragLetters.innerHTML = '';
+                dragTargets.innerHTML = '';
+                clickLetters.innerHTML = '';
+                clickItems.innerHTML = '';
+                
+                // Update UI
+                updateUI();
+                showMessage('Game reset. Select options and click Start Game to play again.', 'info');
+            }
+            
+            // Toggle sound
+            function toggleSound() {
+                gameState.soundEnabled = !gameState.soundEnabled;
+                soundToggle.innerHTML = gameState.soundEnabled ? 
+                    '<i class="fas fa-volume-up"></i> Sound: ON' : 
+                    '<i class="fas fa-volume-mute"></i> Sound: OFF';
+                
+                showMessage(`Sound ${gameState.soundEnabled ? 'enabled' : 'disabled'}`, 'info');
+            }
+            
+            // Show message
+            function showMessage(text, type) {
+                gameMessage.textContent = text;
+                gameMessage.className = 'game-message';
+                
+                switch (type) {
+                    case 'success':
+                        gameMessage.classList.add('message-success');
+                        break;
+                    case 'error':
+                        gameMessage.classList.add('message-error');
+                        break;
+                    case 'info':
+                        gameMessage.classList.add('message-info');
+                        break;
+                }
+            }
+            
+            // Update UI
+            function updateUI() {
+                document.getElementById('matchesCount').textContent = gameState.matches;
+                document.getElementById('movesCount').textContent = gameState.moves;
+                document.getElementById('timeCount').textContent = gameState.time;
+                document.getElementById('scoreCount').textContent = gameState.score;
+            }
+            
+            // Text-to-speech function
+            function speakText(text) {
+                if (!gameState.soundEnabled) return;
+                
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+                    speechSynthesis.speak(utterance);
+                } else {
+                    console.log('Text-to-speech not supported in this browser');
+                }
+            }
+            
+            // Utility function to shuffle array
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            // Add shake animation for drag and drop
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-10px); }
+                    75% { transform: translateX(10px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Initialize the game
+            initGame();
+        });
+    </script>
+</body>
+</html>
